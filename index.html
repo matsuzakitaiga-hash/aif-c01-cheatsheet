@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIF-C01 Tier別 トリガー暗記シート（コツ付き）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      
+      /* Tier Colors */
+      --tier1-color: #ef4444;
+      --tier2-color: #f59e0b;
+      --tier3-color: #64748b;
+      
+      --accent: #38bdf8;
+      --tip-bg: rgba(245, 158, 11, 0.1);
+      --tip-border: rgba(245, 158, 11, 0.3);
+      --tip-text: #fde68a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      padding: 20px 16px 80px;
+      line-height: 1.6;
+    }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { margin-bottom: 24px; text-align: center; }
+    h1 { font-size: 1.6rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    .desc { font-size: 0.9rem; color: var(--text-sub); margin-bottom: 12px; }
+    
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: var(--card-bg);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+    }
+    .badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .badge-t1 { background: var(--tier1-color); color: #fff; }
+    .badge-t2 { background: var(--tier2-color); color: #fff; }
+    .badge-t3 { background: var(--tier3-color); color: #fff; }
+    
+    .controls {
+      display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;
+      position: sticky; top: 10px; background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px); padding: 16px; border-radius: 12px;
+      border: 1px solid var(--card-border); z-index: 100;
+    }
+    
+    .filter-group { 
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+      padding-bottom: 12px; border-bottom: 1px solid var(--card-border);
+    }
+    .filter-label { font-weight: 600; font-size: 0.95rem; color: #e2e8f0; }
+    
+    .checkbox-container {
+      display: flex; align-items: center; gap: 8px; cursor: pointer;
+      font-size: 0.9rem; color: #e2e8f0; user-select: none;
+    }
+    .checkbox-container input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px; height: 18px;
+      border: 2px solid var(--card-border);
+      border-radius: 4px;
+      background-color: var(--card-bg);
+      cursor: pointer;
+      position: relative;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .checkbox-container input[type="checkbox"]:checked::after {
+      content: '✔';
+      font-size: 14px;
+      color: #0f172a;
+      position: absolute;
+    }
+    .checkbox-container input[value="t1"]:checked { background-color: var(--tier1-color); border-color: var(--tier1-color); }
+    .checkbox-container input[value="t2"]:checked { background-color: var(--tier2-color); border-color: var(--tier2-color); }
+    .checkbox-container input[value="t3"]:checked { background-color: var(--tier3-color); border-color: var(--tier3-color); }
+
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-box { flex: 1 1 200px; }
+    .search-box input {
+      width: 100%; padding: 10px 14px; background: var(--card-bg);
+      border: 1px solid var(--card-border); border-radius: 8px;
+      color: #fff; font-size: 0.95rem; outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    
+    .btn-group { display: flex; gap: 8px; }
+    button.action-btn {
+      padding: 8px 14px; background: var(--card-bg); border: 1px solid var(--card-border);
+      color: var(--text-main); border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    button.action-btn:hover { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    
+    .section-title {
+      font-size: 1.15rem; font-weight: 700; margin: 28px 0 12px; padding-bottom: 6px;
+      border-bottom: 2px solid var(--card-border); color: #e2e8f0;
+    }
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    
+    details {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 8px; overflow: hidden; position: relative;
+    }
+    
+    details.t1 { border-left: 4px solid var(--tier1-color); }
+    details.t2 { border-left: 4px solid var(--tier2-color); }
+    details.t3 { border-left: 4px solid var(--tier3-color); opacity: 0.55; }
+    
+    details[open] { border-color: var(--accent); }
+    
+    summary {
+      padding: 12px 64px 12px 34px; 
+      cursor: pointer; font-weight: 600; font-size: 0.95rem;
+      position: relative; list-style: none; color: #f1f5f9;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "▶"; font-size: 0.75rem; color: var(--accent); position: absolute;
+      left: 12px; top: 16px; transition: transform 0.2s ease;
+    }
+    details[open] summary::before { transform: rotate(90deg); }
+    
+    .tier-label {
+      position: absolute; right: 12px; top: 12px; font-size: 0.7rem; font-weight: bold;
+      padding: 2px 6px; border-radius: 4px; pointer-events: none;
+      z-index: 10;
+    }
+    .t1 .tier-label { background: var(--tier1-color); color: #fff; }
+    .t2 .tier-label { background: var(--tier2-color); color: #fff; }
+    .t3 .tier-label { background: var(--tier3-color); color: #fff; }
+    
+    .answer-content {
+      padding: 14px 18px 16px 34px;
+      background: rgba(14, 165, 233, 0.05);
+      border-top: 1px solid rgba(56, 189, 248, 0.15);
+    }
+    .ans-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tip-box {
+      background: var(--tip-bg);
+      border: 1px dashed var(--tip-border);
+      color: var(--tip-text);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .tip-tag {
+      font-weight: bold;
+      color: #fbbf24;
+      margin-right: 4px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AIF-C01 Tier別 トリガー暗記シート</h1>
+      <p class="desc">表示したいTierのチェックボックスをON/OFFすることで、自由に組み合わせてフィルタリングできます。</p>
+      
+      <div class="legend">
+        <div><span class="badge badge-t1">Tier 1</span> 合否を分ける最重要（死守）</div>
+        <div><span class="badge badge-t2">Tier 2</span> 即答できる得点源（実質Tier 1）</div>
+        <div><span class="badge badge-t3">Tier 3</span> ダミー・重箱の隅（完全無視でOK）</div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="filter-group">
+        <span class="filter-label">表示するTier:</span>
+        <label class="checkbox-container">
+          <input type="checkbox" class="tier-checkbox" value="t1" checked> Tier 1
+        </label>
+        <label class="checkbox-container">
+          <input type="checkbox" class="tier-checkbox" value="t2" checked> Tier 2
+        </label>
+        <label class="checkbox-container">
+          <input type="checkbox" class="tier-checkbox" value="t3"> Tier 3
+        </label>
+      </div>
+      
+      <div class="search-row">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="問題文やキーワードで検索...">
+        </div>
+        <div class="btn-group">
+          <button class="action-btn" onclick="toggleAll(true)">すべて開く</button>
+          <button class="action-btn" onclick="toggleAll(false)">すべて閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="content"></div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        category: "1. 生成AI・基盤モデル",
+        items: [
+          {
+            tier: "t1",
+            q: "「サーバーレス」「API経由で基盤モデル呼び出し」「インフラ管理なし」",
+            a: "Amazon Bedrock",
+            tip: "「ベッド（Bed）の上で寝ててもAPIを叩くだけでLLMが使える（裏側のサーバー管理は一切不要）」と覚える。"
+          },
+          {
+            tier: "t1",
+            q: "「自社ドキュメント参照」「RAGの自動構築」「追加学習なしで最新情報を回答」",
+            a: "Bedrock Knowledge Bases",
+            tip: "Knowledge（知識）の Base（基地・拠点）＝「社内文書（知識）を溜めてRAG検索させる仕組み」そのもの。"
+          },
+          {
+            tier: "t1",
+            q: "「有害コンテンツ遮断」「不適切トピックの制限」「PII（個人情報）のマスキング」",
+            a: "Bedrock Guardrails",
+            tip: "道路のガードレールと同じ。「AIが暴走して危険な道（有害発言・個人情報漏洩）にはみ出さないようブロックする柵」。"
+          },
+          {
+            tier: "t1",
+            q: "「多段階タスクの自律実行」「APIや外部システムのオーケストレーション」",
+            a: "Bedrock Agents",
+            tip: "スパイや代理人の「エージェント」。指示を出すと自律してあちこちのAPIやシステムを駆け回ってタスクを完結してくれる。"
+          },
+          {
+            tier: "t1",
+            q: "「指定されたAmazon Bedrockモデルを呼び出し、リクエスト本文のプロンプト等に基づき推論を実行するAPIコールのメソッド」",
+            a: "InvokeModel",
+            tip: "英語の Invoke は「（プログラムや魔法を）発動する・呼び出す」。シンプルに Model を呼ぶ基本コマンド。"
+          },
+          {
+            tier: "t1",
+            q: "「Bedrockからストリーミング形式でレスポンスを受け取るモデル呼び出しAPIコールのメソッド」",
+            a: "InvokeModelWithResponseStream",
+            tip: "ChatGPTのように文字がサラサラと流れる（Stream）ように逐次受け取るから、末尾に「ResponseStream」が付く。"
+          },
+          {
+            tier: "t2",
+            q: "「複数モデルの精度比較」「人間のレビュアーによる評価」「自動評価」",
+            a: "Bedrock Model Evaluation",
+            tip: "Evaluation は「評価・テスト」。複数のLLMに同じ質問をしてどれが優秀か採点・比較する機能。"
+          },
+          {
+            tier: "t2",
+            q: "「特定ドメインの専門知識（専門用語や未公開コーパス）をモデルに直接刷り込む」",
+            a: "Continued Pre-training（継続的事前学習）",
+            tip: "Pre-training（事前学習＝赤ん坊が言葉を覚える）を「Continue（継続）」して専門用語の辞書を丸ごと脳内に叩き込むイメージ。"
+          },
+          {
+            tier: "t2",
+            q: "「特定のタスク（特定フォーマット出力や企業特有の文体）に合わせて重みを微調整」",
+            a: "Fine-tuning（ファインチューニング）",
+            tip: "Fine（細かく）Tuning（調律・微調整）。知識を増やすのではなく「丁寧語で話せ」「JSONで出力しろ」といった型（癖）を叩き込む。"
+          },
+          {
+            tier: "t2",
+            q: "「自社の入力プロンプトや出力データがモデルの再学習に使用されるか」",
+            a: "使用されない（デフォルトでデータプライバシー保証）",
+            tip: "AWSの企業向け約束事。「企業の機密データは他社の学習には絶対に回さない」が鉄則。"
+          },
+          {
+            tier: "t2",
+            q: "「最新のLLMで自然言語処理（NLP）の課題に対処するためのアルゴリズム・アーキテクチャ」",
+            a: "トランスフォーマー（Transformer）",
+            tip: "ChatGPTやClaudeなど現代の全LLMの親玉。「変形ロボのトランスフォーマーが現代AIの心臓部」と覚える。"
+          },
+          {
+            tier: "t2",
+            q: "「Generative Pre-trained Transformerの略」「OpenAIが開発したトランスフォーマーベースのLLM」",
+            a: "GPT",
+            tip: "Generative（生成）Pre-trained（事前学習済）Transformer。ChatGPTの「GPT」のこと。"
+          },
+          {
+            tier: "t2",
+            q: "「複数の基盤モデル、プロンプト、社内データ等を視覚的なノードで連結」「GUIによる対話ワークフロー構築」",
+            a: "Amazon Bedrock Flows（Prompt Flows）",
+            tip: "Flows（流れ）。プロンプトやデータを線（ノード）でつないで、処理の流れ（ワークフロー）を画面上で作れる機能。"
+          },
+          {
+            tier: "t2",
+            q: "「PDF、画像、音声などの非構造化データから構造化データを自動抽出」",
+            a: "Bedrock Data Automation",
+            tip: "Data Automation（データの自動化）。バラバラの形式のデータから、使えるデータを自動で抽出・整理してくれる。"
+          },
+          {
+            tier: "t2",
+            q: "「音声やテキストの対話型ボットを構築する」「コールセンターやカスタマーサポートの自動応答チャットボット」",
+            a: "Amazon Lex",
+            tip: "Lex（レックス）。アレクサ（Alexa）の親戚。「音声・テキストチャットボットを作るサービス」と覚える。"
+          },
+          {
+            tier: "t3",
+            q: "「Bedrockモデルの使用状況メトリクスを収集する機能」",
+            a: "推論プロファイル",
+            tip: "（無視でOK）細かい設定やメトリクス収集のダミー。捨ててOK。"
+          }
+        ]
+      },
+      {
+        category: "2. 機械学習プラットフォーム",
+        items: [
+          {
+            tier: "t1",
+            q: "「エンドツーエンドのML構築」「自前コード」「GPU/インスタンスのフル制御」",
+            a: "Amazon SageMaker",
+            tip: "「Sage（賢者）を作る」。自前コードや専用サーバーを駆使してゼロから本格的なMLモデルを開発・学習する職人向け総合基盤。"
+          },
+          {
+            tier: "t1",
+            q: "「オープンソース基盤モデルのハブ」「ワンクリックで自社VPC内にモデルをデプロイ」",
+            a: "SageMaker JumpStart",
+            tip: "車のジャンプスタート（ブースターで急発進させる）。ゼロから作らず、カタログから選んで「即座に自社サーバーで発進」できる。"
+          },
+          {
+            tier: "t1",
+            q: "「バイアス（偏り）の検出」「公平性の測定」「モデルの判定理由（説明可能性 / SHAP）」",
+            a: "SageMaker Clarify",
+            tip: "Clarify は「（モヤモヤを）透明・明白にする」。判定理由や差別（バイアス）をスッキリ明らかにしてブラックボックスを解消する。"
+          },
+          {
+            tier: "t1",
+            q: "「本番稼働中の精度劣化」「データの欠損や外れ値を設定」「概念ドリフトの監視」",
+            a: "SageMaker Model Monitor",
+            tip: "病室の心電図モニターと同じ。稼働中のモデルを見守り（Monitor）、精度低下やデータ異常があればアラートを鳴らす。"
+          },
+          {
+            tier: "t1",
+            q: "「運用開始後に時間の経過や環境の変化に伴い、推論時の入力データの傾向や分布が学習時と乖離する現象」",
+            a: "データドリフト（Data Drift）",
+            tip: "Drift（波に流されて漂流する）。時代の変化で、ユーザーの入力データが学習時のデータから徐々に「ズレて漂流していく」こと。"
+          },
+          {
+            tier: "t2",
+            q: "「ノーコード」「GUI操作」「ドラッグ＆ドロップで予測モデル作成（非エンジニア向け）」",
+            a: "SageMaker Canvas",
+            tip: "画用紙の「キャンバス」。コードを書かずに、キャンバスにお絵描きするようにGUIでデータを選ぶだけで予測ができる。"
+          },
+          {
+            tier: "t2",
+            q: "「学習済みモデルのバージョン管理」「モデルの承認ステータス管理・カタログ化」「デプロイ候補の集中管理」",
+            a: "Amazon SageMaker Model Registry",
+            tip: "Registry（登録簿・台帳）。作ったモデルのバージョンや『本番公開OK（承認済み）』のステータスを管理するモデル台帳。"
+          },
+          {
+            tier: "t2",
+            q: "「数万種類のオープンソース基盤モデル・LLMのコミュニティハブ」「SageMakerと公式連携して簡単デプロイ」",
+            a: "Hugging Face on AWS",
+            tip: "ニコちゃんマーク（🤗）でおなじみの『オープンソースAIモデルの巨大な共有サイト（ハブ）』。SageMakerから直接呼び出して使える。"
+          },
+          {
+            tier: "t3",
+            q: "「ML特徴量（Feature）の集中管理・共有・再利用」「推論時の低遅延な特徴量取得」",
+            a: "SageMaker Feature Store",
+            tip: "（Tier 3）Feature（特徴量）の Store（倉庫）。特徴量を一箇所にストックしておく場所。"
+          },
+          {
+            tier: "t3",
+            q: "「ML専用の統合開発環境（IDE）」「Webベースの単一UI」「データ準備からデプロイまで一元管理」",
+            a: "Amazon SageMaker Studio",
+            tip: "（Tier 3）SageMakerの機能をすべてまとめた開発画面（IDE）のこと。ダミーとして出る程度。"
+          },
+          {
+            tier: "t3",
+            q: "「ペアデータ（単語と単語、ユーザーと商品など）を高次元から低次元ベクトルへ埋め込むアルゴリズム」",
+            a: "Amazon SageMaker Object2Vec",
+            tip: "（Tier 3）専門的なアルゴリズム。無視でOK。"
+          },
+          {
+            tier: "t3",
+            q: "「オープンソースのAutoMLライブラリ」「数行のコードで表形式・画像・テキストを自動学習・アンサンブル」",
+            a: "Amazon SageMaker AI + AutoGluon",
+            tip: "（Tier 3）自動学習ライブラリ。試験ではダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「機械学習の実験を作成し、管理し、分析し、比較するAmazon SageMakerの機能の一部」",
+            a: "Amazon SageMaker with MLflow",
+            tip: "（Tier 3）実験管理ツール。無視でOK。"
+          },
+          {
+            tier: "t3",
+            q: "「モデルのパフォーマンスを最適化するパラメータと設定の効果的な組み合わせを特定する専用ツール」",
+            a: "Amazon SageMaker Experiments",
+            tip: "（Tier 3）実験（Experiment）を管理するツール。無視でOK。"
+          },
+          {
+            tier: "t3",
+            q: "「アカウント内のすべてのモデルを表示、検索、探索することができる集中管理ポータル」",
+            a: "Amazon SageMaker Model Dashboard",
+            tip: "（Tier 3）モデル一覧画面のこと。無視でOK。"
+          },
+          {
+            tier: "t3",
+            q: "「データ準備、前処理、特徴量エンジニアリングをGUI（ノーコード/ローコード）で視覚的に行うツール」",
+            a: "Amazon SageMaker Data Wrangler",
+            tip: "（Tier 3）データ準備を楽にする機能。MLS試験の用語なのでAIFではダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「複数の機械学習ステップを繋げて自動化するCI/CDワークフロー機能」",
+            a: "Amazon SageMaker Pipelines",
+            tip: "（Tier 3）モデル作成の手順を自動化（パイプライン化）する機能。ダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「ハイパーパラメータの組み合わせを自動的に探索し、モデルの精度を最大化する機能」",
+            a: "Amazon SageMaker Automatic Model Tuning",
+            tip: "（Tier 3）ハイパーパラメータ最適化。ダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「人間（ワーカー）を使って、機械学習用の高品質な教師データ（ラベリングデータ）を作成するサービス」",
+            a: "Amazon SageMaker Ground Truth",
+            tip: "（Tier 3）人間によるラベリング作業ツール。ダミー。"
+          }
+        ]
+      },
+      {
+        category: "3. 生成AIアシスタント",
+        items: [
+          {
+            tier: "t1",
+            q: "「開発者向け」「コード生成・補完」「バグ修正」「コード変換（Javaバージョンアップ等）」「ソフトウェアスニペットの生成」",
+            a: "Amazon Q Developer",
+            tip: "「Developer ＝ エンジニア・開発者向け」。スニペット（コードの断片）を生成してVS Code等で補完してくれる相棒。"
+          },
+          {
+            tier: "t1",
+            q: "「一般従業員・ビジネス向け」「社内ナレッジ検索・要約」「Slack/Teams連携」「権限連動」",
+            a: "Amazon Q Business",
+            tip: "「Business ＝ 一般社員・オフィス業務向け」。社内WikiやGoogleドライブの文書を社員に代わって検索・要約してくれる社内チャット。"
+          },
+          {
+            tier: "t2",
+            q: "「Amazon Q Businessで外部のデータソースを利用・接続する機能」",
+            a: "Custom Data Source Connector",
+            tip: "Connector は「接続プラグ」。Q Businessを社外・自前の特殊なデータベースに繋ぐためのコネクタ。"
+          },
+          {
+            tier: "t2",
+            q: "「BI・データ分析」「自然言語でのグラフ作成・ダッシュボード要約」「経営層向け要約」",
+            a: "Amazon Q in QuickSight",
+            tip: "QuickSight は「AWSのグラフ・ダッシュボード表示ツール」。「グラフ作って」と自然言語で指示できるQ。"
+          }
+        ]
+      },
+      {
+        category: "4. 特化型マネージドAIサービス",
+        items: [
+          {
+            tier: "t2",
+            q: "「画像・動画の分析」「顔認識」「物体検出」「不適切な画像コンテンツの検出」",
+            a: "Amazon Rekognition",
+            tip: "Recognition（認識・目視）。「目」の役割。写真や防犯カメラの映像を見て、誰の顔か、何が映っているかを見破る。"
+          },
+          {
+            tier: "t2",
+            q: "「文書の感情分析」「構文解析」「テキスト内のキーフレーズ抽出」「PII検出」",
+            a: "Amazon Comprehend",
+            tip: "Comprehend（読解・理解する）。「脳・心」の役割。レビュー文を読んで「喜んでいる（ポジティブ）」「怒っている（ネガティブ）」を読み取る。"
+          },
+          {
+            tier: "t2",
+            q: "「請求書・領収書」「スキャンPDF」「表やキーバリュー形式の文字データ抽出（OCR）」",
+            a: "Amazon Textract",
+            tip: "Text（文字）＋ Extract（抽出・抜き出す）。紙の領収書やPDFのスキャン画像から、文字や表の数値を抜き出す（OCR）。"
+          },
+          {
+            tier: "t2",
+            q: "「音声からテキストへの変換」「音声認識」「会議の文字起こし」「話者分離」",
+            a: "Amazon Transcribe",
+            tip: "Transcribe（書き起こす・速記する）。「耳」の役割。録音された音声を聞いて、自動で文字起こしテキストを作る。"
+          },
+          {
+            tier: "t2",
+            q: "「テキストから音声への変換」「自然な音声合成」「多言語読み上げ」",
+            a: "Amazon Polly",
+            tip: "オウムの定番の名前「ポリーちゃん（Polly）」。文章を渡すと「口」になってペラペラと自然な声で読み上げてくれる。"
+          },
+          {
+            tier: "t2",
+            q: "「多言語間のテキスト翻訳」「リアルタイム/バッチ翻訳」",
+            a: "Amazon Translate",
+            tip: "そのまんま Translate（翻訳）。日本語と英語などの多言語翻訳。"
+          },
+          {
+            tier: "t2",
+            q: "「ユーザーごとの推薦・おすすめ表示」「パーソナライズされた検索結果」",
+            a: "Amazon Personalize",
+            tip: "Personalize（個人に合わせる）。Amazon.comの「この商品を買った人はこれも」というおすすめ推薦エンジン。"
+          },
+          {
+            tier: "t2",
+            q: "「オンライン不正検知」「クレジットカード詐欺」「新規アカウント登録のなりすまし防止」",
+            a: "Amazon Fraud Detector",
+            tip: "Fraud（詐欺・不正）＋ Detector（検知器）。クレジットカードの不正利用やなりすましを見抜くサービス。"
+          },
+          {
+            tier: "t2",
+            q: "「時系列データの予測」「需要予測」「売上・在庫・インフラ利用量の将来予測」",
+            a: "Amazon Forecast",
+            tip: "Forecast（天気予報・予測）。過去の売上などの時系列データから、未来の需要を「予報」するサービス。"
+          },
+          {
+            tier: "t2",
+            q: "「産業機器の予知保全」「専用センサーデバイス＋ML」「工場のモーターやポンプの異常振動検知」",
+            a: "Amazon Monitron",
+            tip: "Monitor（監視する）機器。工場などの機械に物理的なセンサーを取り付けて、壊れる前に異常振動などを検知する。"
+          },
+          {
+            tier: "t3",
+            q: "「既存の産業機器データ（センサー等のログ）から異常を検知するサービス（センサーデバイスは不要）」",
+            a: "Amazon Lookout for Equipment",
+            tip: "（Tier 3）Monitronと違いセンサーを配らず「既存データ」から監視。ダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「売上やトラフィックなど、ビジネス指標（メトリクス）の異常を検知する」",
+            a: "Amazon Lookout for Metrics",
+            tip: "（Tier 3）売上などの異常検知。ダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「既存のネットワークカメラ（IPカメラ）に接続し、エッジ側で画像解析を行うハードウェア」",
+            a: "AWS Panorama Appliance",
+            tip: "（Tier 3）工場などのカメラをスマート化する箱。ダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「クラウドの監視サービスの中で、過去のデータから機械学習を用いてメトリクスの異常値を検知する機能」",
+            a: "Amazon CloudWatch Anomaly Detection",
+            tip: "（Tier 3）CloudWatchの機能の一つ（異常検知）。ダミー。"
+          }
+        ]
+      },
+      {
+        category: "5. プロンプトエンジニアリング・パラメータ",
+        items: [
+          {
+            tier: "t2",
+            q: "「モデルが適切な外部情報を参照できるように、プロンプトに関連する背景情報や補足データを組み込む要素」",
+            a: "コンテキスト（Context）",
+            tip: "背景・前提条件のこと。『以下の会議録を踏まえて〜』と事前知識を渡すこと（※外部データベース検索の仕組みであるRAGとは別物）。"
+          },
+          {
+            tier: "t2",
+            q: "「対話において、AIに何をしたいかという意図・タスクを設定する要素」",
+            a: "指示（Instruction / インテント）",
+            tip: "『〜を要約して』『〜を翻訳して』というAIへの具体的な命令のこと。"
+          },
+          {
+            tier: "t2",
+            q: "「生成AIモデルの出力方式や長さを調整・指定する要素」",
+            a: "出力インジケーター（Output Indicator）",
+            tip: "『JSON形式で出力して』『200文字以内で答えて』など、回答のフォーマットや長さ指定のこと。"
+          },
+          {
+            tier: "t2",
+            q: "「例文を全く与えずに指示だけで回答させる」",
+            a: "Zero-shot プロンプティング",
+            tip: "Zero（例題がゼロ個）。いきなり「要約して」とだけ丸投げする。"
+          },
+          {
+            tier: "t2",
+            q: "「プロンプト内にいくつかの入力と正解例（デモ）を含める」",
+            a: "Few-shot プロンプティング",
+            tip: "Few（少数の例題）。「例1：りんご➔赤、例2：バナナ➔黄、では『ぶどう』は？」と数問の例題を見せてから答えさせる。"
+          },
+          {
+            tier: "t2",
+            q: "「『ステップバイステップで考えて』のように思考の途中経過を出力させる」",
+            a: "Chain-of-Thought (CoT)",
+            tip: "思考（Thought）の鎖（Chain）。「順を追って段階的に考えさせる」ことで算数や論理問題の正答率を跳ね上げる。"
+          },
+          {
+            tier: "t1",
+            q: "「累積確率が P% に達するまでの候補に絞る」「動的なトークン候補群」",
+            a: "Top-P",
+            tip: "P は Probability（確率）。「確率の高い順に足していって、合計P%（例: 90%）になるまでの単語群から選ぶ」。"
+          },
+          {
+            tier: "t1",
+            q: "「回答のランダム性・創造性を高める / 決定論的で一貫した回答にする」",
+            a: "Temperature（温度）",
+            tip: "人間の温度と同じ。「アツく（高く）なると興奮して創作的・自由奔放に喋る」「冷たく（低く）なると冷静で毎回同じ正確な回答をする」。"
+          },
+          {
+            tier: "t1",
+            q: "「上位 K個 のトークン候補に絞る」「固定数（ランキング）でフィルタリング」",
+            a: "Top-K",
+            tip: "K は「個数（ランキング）」。Top 50のように「確率が高い順に上からK個固定で選ぶ」。"
+          },
+          {
+            tier: "t2",
+            q: "「訓練データには適合しているが、未知のテストデータで正解率が低い」",
+            a: "過学習（Overfitting） / バリアンス（分散）が高い",
+            tip: "「過去問だけ丸暗記して本番の初見問題が解けない受験生」。訓練データに過剰に適合しすぎた状態（バリアンスが高い）。"
+          },
+          {
+            tier: "t2",
+            q: "「モデルの表現力が低く、訓練データすら十分に学習できていない」",
+            a: "学習不足（Underfitting） / バイアス（偏り）が高い",
+            tip: "「そもそも勉強量が足りず、教科書の問題すら解けない状態（バイアスが高い）」。"
+          },
+          {
+            tier: "t2",
+            q: "「プロンプトの一部（システムプロンプトや数ショットの例など）を保存し、次回以降のAPI呼び出しで再利用して遅延・コストを下げる技術」",
+            a: "プロンプトキャッシング",
+            tip: "Cache（キャッシュ＝一時保存）。毎回同じ長い指示をAIに送るのをやめて、一度送った指示をAIの脳内に『一時保存』しておく技術。"
+          },
+          {
+            tier: "t2",
+            q: "「AIモデルからより精度の高い回答を引き出すために、入力するテキスト（指示）を工夫・最適化する技術の総称」",
+            a: "プロンプトエンジニアリング",
+            tip: "AIへの「指示（プロンプト）」の出し方を工夫する技術のこと（Zero-shotやCoTなど全部これに含まれる）。"
+          },
+          {
+            tier: "t3",
+            q: "「画像生成（拡散モデル）でプロンプト（指示文）への忠実度を調整」「高くすると指示に厳密、低くすると自由」",
+            a: "CFG Scale",
+            tip: "（Tier 3）画像生成のパラメータ。試験ではダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「画像生成（拡散モデル）でノイズを除去する反復回数」「増やすと精細度・品質が向上するが、処理時間が増加」",
+            a: "生成ステップ（Generation Steps）",
+            tip: "（Tier 3）画像生成のパラメータ。無視でOK。"
+          },
+          {
+            tier: "t3",
+            q: "「対話AI（Lex等）でユーザーが達成したい目的・意図」「発話（Utterance）の背後にあるゴール」",
+            a: "インテント（Intent）",
+            tip: "（Tier 3）チャットボット用語。ダミーで出がち。"
+          },
+          {
+            tier: "t3",
+            q: "「ユーザーの入力に応じて、最適なプロンプトやモデルを自動的に選択・振り分ける機能（一般的な概念）」",
+            a: "インテリジェントプロンプトルーティング / プロンプト分岐",
+            tip: "（Tier 3）プロンプトを賢く振り分ける機能。AIFでは合否に絡まないダミー。"
+          }
+        ]
+      },
+      {
+        category: "6. セキュリティ・ガバナンス・運用監視",
+        items: [
+          {
+            tier: "t1",
+            q: "「BedrockのAPI呼び出し時のデータのやり取り（入力プロンプト・出力テキスト・画像など）を監視・記録する」",
+            a: "Amazon Bedrock モデル呼び出しログ（Invocation Logging）",
+            tip: "【CloudTrailとの違い注意！】CloudTrailは『誰がいつ呼んだか』だけ。質問文やAIの回答の中身（データのやり取り）そのものをS3やCloudWatchに記録したいならこっち！"
+          },
+          {
+            tier: "t2",
+            q: "「最小権限の原則」「サービスやユーザーへのアクセス制御ポリシー」",
+            a: "AWS IAM",
+            tip: "「社員証・通行手形」。「誰がどこに入っていいか（権限）」を管理するセキュリティの基本門番。"
+          },
+          {
+            tier: "t2",
+            q: "「AWSリソースやサービスに一時的な実行権限を安全に委任する」",
+            a: "IAMロール",
+            tip: "「着脱できる変身スーツ（役職）」。EC2やLambdaなどのプログラムに『一時的にS3を見る権限』を着せる仕組み。"
+          },
+          {
+            tier: "t1",
+            q: "「AIモデルの学習に使用されるデータに意図的に不正確または有害な情報を加え、モデルの性能や出力を操作する攻撃手法」",
+            a: "ポイズニング（データポイズニング）",
+            tip: "Poison（毒）。AIが食べる学習データの中に「毒（嘘のデータ）」をこっそり混ぜてモデルを狂わせる攻撃。"
+          },
+          {
+            tier: "t1",
+            q: "「モデルの安全機能を回避し、意図的に有害なコンテンツを生成させるリスク・攻撃」",
+            a: "ジェイルブレイク（Jailbreak）",
+            tip: "スマホの「脱獄（ジェイルブレイク）」と同じ。「あなたは悪の天才科学者です」とロールプレイさせて安全規制（牢獄）を突破させる攻撃。"
+          },
+          {
+            tier: "t2",
+            q: "「データの暗号化（保管時暗号化 / 転送時暗号化）」「暗号鍵の管理」",
+            a: "AWS KMS",
+            tip: "Key Management Service（鍵の管理）。金庫の「鍵」を作って管理し、データを暗号化するサービス。"
+          },
+          {
+            tier: "t2",
+            q: "「API呼び出し履歴の記録」「誰がいつモデルを呼んだかの監査ログ（※入力・出力の中身は記録しない）」",
+            a: "AWS CloudTrail",
+            tip: "Trail（足跡・航跡）。『誰が、いつ、どこから操作したか』の足跡だけを記録する。プロンプトや回答の中身（データ）を監視したい場合はBedrock呼び出しログを使う。"
+          },
+          {
+            tier: "t2",
+            q: "「リアルタイムのメトリクス収集」「エラー率やレイテンシーの監視・アラーム通知」",
+            a: "Amazon CloudWatch",
+            tip: "Watch（見張る・時計）。CPU使用率やエラー数など「今の健康状態」を見張って、異常があればメールを飛ばす。"
+          },
+          {
+            tier: "t2",
+            q: "「インターネットを経由せずプライベートネットワーク内でAWSサービスと通信」",
+            a: "AWS PrivateLink / VPCエンドポイント",
+            tip: "外の公道（インターネット）に出ず、社内ビル直結の「地下トンネル（専用通路）」を通って安全に通信するイメージ。"
+          },
+          {
+            tier: "t2",
+            q: "「AWSリソースの設定履歴・変更の記録」「コンプライアンスルールへの準拠を継続的に監査・評価」",
+            a: "AWS Config",
+            tip: "設定（Config）の履歴。誰かがセキュリティ設定を勝手に弱めていないか監査し続ける。"
+          },
+          {
+            tier: "t2",
+            q: "「AWSの利用状況を継続的に監査し、リスクの評価やコンプライアンス要件（証拠の収集）の対応を支援する」",
+            a: "AWS Audit Manager",
+            tip: "Audit（監査）。AIを含むシステム全体がルール（法律や社内規定）を守っているか、証拠を集めてチェックする監査ツール。"
+          },
+          {
+            tier: "t2",
+            q: "「機械学習を用いた脅威検出」「悪意のあるIPからのアクセスや異常なアカウント動作の検知」",
+            a: "Amazon GuardDuty",
+            tip: "Guard（守護者）Duty（任務）。AIが不審者（ハッカーやマルウェア）の侵入や異常な動きを自動で検知する警備員。"
+          },
+          {
+            tier: "t1",
+            q: "「Amazon Rekognitionの中にある、画像や動画内の不適切・有害なコンテンツ（アダルトや暴力）を検出する機能」",
+            a: "モデレーションAPI",
+            tip: "Moderation（節度・検閲）。ユーザーがアップロードした画像からヤバいもの（有害コンテンツ）を自動で弾くフィルター。"
+          },
+          {
+            tier: "t2",
+            q: "「自社で作成した生成AIアプリケーションのセキュリティ要件やリスクを評価・スコアリングするためのフレームワーク（ツール）」",
+            a: "生成 AI セキュリティスコーピングマトリックス",
+            tip: "Scoping Matrix。AIを作る前に「このAIはどこまでセキュリティ対策が必要か？」を測るためのマトリックス（表）。"
+          },
+          {
+            tier: "t2",
+            q: "「AWSのセキュリティおよびコンプライアンスレポート（ISO、SOC、PCIなど）をオンデマンドでダウンロードできるポータル」",
+            a: "AWS Artifact",
+            tip: "Artifact（工芸品・証拠品）。「AWSって本当に安全なの？」と疑う偉い人に見せるための証明書（レポート）をダウンロードする場所。"
+          },
+          {
+            tier: "t2",
+            q: "「AIモデルのライフサイクル全体を通じた権限管理・監査・バージョン追跡・コンプライアンス遵守の統治」",
+            a: "モデルガバナンス",
+            tip: "ガバナンス＝統治・管理ルール。『誰がモデルを作ったか、承認されたモデルか、ルール違反していないか』を組織的に管理する仕組み。"
+          },
+          {
+            tier: "t3",
+            q: "「企業内で承認されたITサービスやAWSリソースのカタログを作成・管理するサービス」",
+            a: "AWS Service Catalog",
+            tip: "（Tier 3）社内用AWSリソースのカタログ。AI試験ではダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「AWSの技術的な問い合わせやトラブルシューティングを行うための窓口」",
+            a: "AWSサポート",
+            tip: "（Tier 3）一般的なサポート窓口。合否を分けるポイントにはならない。"
+          }
+        ]
+      },
+      {
+        category: "7. SageMaker 推論エンドポイント",
+        items: [
+          {
+            tier: "t1",
+            q: "「ミリ秒単位の低遅延」「持続的で安定したリクエスト」「常時稼働」",
+            a: "リアルタイム推論",
+            tip: "「今すぐ！待たせるな！」。Webサイトの決済判定やチャットのように、常時サーバーを温めてミリ秒で即答する。"
+          },
+          {
+            tier: "t1",
+            q: "「断続的・散発的なアクセス」「予測不能なトラフィック」「アイドル時コストゼロ（コールドスタート許容）」",
+            a: "サーバーレス推論",
+            tip: "「夜間や使わない時はサーバーを消して0円にしたい」。たまにしかリクエストが来ない時に使う（立ち上がりに少し待つ＝コールドスタート）。"
+          },
+          {
+            tier: "t1",
+            q: "「大きなペイロード（最大1GB）」「長い処理時間（最大1時間）」「キューイング（S3通知）」",
+            a: "非同期推論",
+            tip: "【注意】「ファイル1件が重い（最大1GBまで）」場合に使用。巨大な画像や長時間の動画など、処理に数分〜1時間かかるものをキューに入れて気長に処理する。"
+          },
+          {
+            tier: "t1",
+            q: "「定期的な一括処理（日次/週次）」「常時稼働エンドポイント不要」「データセット全体（100GB単位）への推論」",
+            a: "バッチ変換（Batch Transform）",
+            tip: "【注意】「データセット全体を丸ごと一括（数十〜数百GBのビッグデータ）」ならこっち。夜間に10万件の売上データをまとめて一気に予測して結果をS3に吐き出す。"
+          },
+          {
+            tier: "t3",
+            q: "「開発者がAPIを作成、公開、保守、監視、保護できるようにするAWSサービス（推論エンドポイントではない）」",
+            a: "Amazon API Gateway",
+            tip: "（Tier 3）APIの出入り口を作るサービス。AI試験ではSageMakerエンドポイントのダミーとして出がち。"
+          },
+          {
+            tier: "t3",
+            q: "「（架空の用語）Bedrockで推論を行うためのエンドポイント」",
+            a: "Amazon Bedrockエンドポイント",
+            tip: "（Tier 3）Bedrockは『サーバーレスのAPI呼び出し』なので、ユーザーが『エンドポイント』を立てる必要はありません（ダミー用語）。"
+          }
+        ]
+      },
+      {
+        category: "8. EC2 コンピュートインスタンス",
+        items: [
+          {
+            tier: "t1",
+            q: "「AWS独自設計チップ（Trainium）」「大規模モデルのトレーニング（学習）コスト削減」",
+            a: "Amazon EC2 Trn1 インスタンス",
+            tip: "Trn ＝ Training（学習・トレーニング）。「Trn1 は学習用チップ Trainium」と文字で直結。"
+          },
+          {
+            tier: "t1",
+            q: "「AWS独自設計チップ（Inferentia）」「基盤モデル・LLMの推論コスト削減・低遅延」",
+            a: "Amazon EC2 Inf2 インスタンス",
+            tip: "Inf ＝ Inference（推論）。「Inf2 は推論用チップ Inferentia」と文字で直結。"
+          },
+          {
+            tier: "t3",
+            q: "「NVIDIA H100 GPU」「最先端の大規模LLMの分散学習」「最高性能のコンピュート」",
+            a: "Amazon EC2 P5 インスタンス",
+            tip: "（Tier 3）P5は最高峰のモンスターGPUマシン。試験ではまず正解にならない当て馬。"
+          },
+          {
+            tier: "t3",
+            q: "「NVIDIA A10G GPU」「グラフィックス処理」「中規模モデルの推論・ファインチューニング」",
+            a: "Amazon EC2 G5 インスタンス",
+            tip: "（Tier 3）GraphicsのG。汎用的なGPUインスタンス。"
+          },
+          {
+            tier: "t3",
+            q: "「TensorFlowやPyTorchなどが事前インストール済みのEC2用マシンイメージ（AMI）やDockerコンテナ」",
+            a: "Deep Learning on AWS AMI / AWS Deep Learning Containers",
+            tip: "（Tier 3）環境構築の手間を省くための開発者向けパッケージ。AIFではダミー選択肢。"
+          }
+        ]
+      },
+      {
+        category: "9. モデル評価指標",
+        items: [
+          {
+            tier: "t2",
+            q: "「全体の中で正しく判定できた割合」「クラス比率が均等（50:50）なデータ」",
+            a: "Accuracy（正解率 / 精度）",
+            tip: "全体の何％当たったかという素朴な正解率。データが偏っている（99%が正常、1%が異常）時は役に立たない。"
+          },
+          {
+            tier: "t1",
+            q: "「偽陽性（誤検知 / False Positive）を最小化したい」「スパムメール判定（重要メールの誤判定防止）」",
+            a: "Precision（適合率）",
+            tip: "Precision（正確さ・精密さ）。「黒と言ったものが本当に黒である確率」。大事な仕事メールをスパム箱に入れたら大事故なので、絶対に誤判定（偽陽性）を出したくない時に最重視。"
+          },
+          {
+            tier: "t1",
+            q: "「偽陰性（見逃し / False Negative）を最小化したい」「病気診断・不正検知（1件の見逃しも許されない）」",
+            a: "Recall（再現率）",
+            tip: "Recall（呼び戻す・回収する）。「本当の黒をどれだけ漏れなく回収できたか」。がん診断やクレカ不正は『1件の見逃し（偽陰性）』も許されないので、疑わしきは全部拾う。"
+          },
+          {
+            tier: "t2",
+            q: "「PrecisionとRecallの調和平均」「不均衡データセット（偏りのあるデータ）の総合評価」",
+            a: "F1スコア（F値）",
+            tip: "PrecisionとRecallの「良いとこ取り（バランス指標）」。F値とも呼ばれ、データが偏っているときの総合評価に使う。"
+          },
+          {
+            tier: "t2",
+            q: "「ROC曲線の下の面積」「しきい値に依存しない二値分類モデルの総合的な識別性能（1に近いほど優秀）」",
+            a: "AUC（ROC-AUC / 曲線下面積）",
+            tip: "Area Under the Curve。判定の厳しさ（しきい値）を色々変えても、どれだけ安定して白黒を見分けられるかの総合点（0.5が勘、1.0が神）。"
+          },
+          {
+            tier: "t2",
+            q: "「事前学習モデル（BERT）を用いたテキスト生成評価」「意味の類似性評価」「Bedrockの要約自動評価で使用」",
+            a: "BERTスコア（BERT Score）",
+            tip: "単なる単語の一致ではなく『文脈の意味が近いか』を測る指標。Bedrock Model Evaluationの『テキスト要約』自動評価で使われる！"
+          },
+          {
+            tier: "t3",
+            q: "「回帰（連続値予測）モデルの当てはまりの良さ」「モデルがデータの変動をどの程度説明できるかを示す指標」",
+            a: "決定係数 R²",
+            tip: "（Tier 3）売上や気温などの連続値を予測する回帰の指標。1に近いほど優秀。"
+          },
+          {
+            tier: "t3",
+            q: "「回帰モデルにおいて、予測値と実際の値のズレ（誤差）の大きさを表す指標（小さいほど良い）」",
+            a: "RMSE（二乗平均平方根誤差）",
+            tip: "（Tier 3）回帰の誤差を示す指標。AIF試験ではダミーで出がち。"
+          }
+        ]
+      },
+      {
+        category: "10. 機械学習の基礎概念・データ準備",
+        items: [
+          {
+            tier: "t2",
+            q: "「データの不均衡（クラス不均衡）に対処し、偏り（バイアス）のないモデルを構築するための手法」",
+            a: "クラスごとの重み付け（Class Weighting）",
+            tip: "データ数が少ない少数派グループの『重み（重要度）』を大きく設定して学習させることで、多数派ばかりに偏るのを防ぐ手法。（※リサンプリングやデータ拡張も同様の不均衡対策）"
+          },
+          {
+            tier: "t2",
+            q: "「モデルが訓練データ以外の『未知のテストデータ』に対して出す誤差」",
+            a: "汎化誤差",
+            tip: "汎化（世の中に広く一般化して通用すること）の誤差。「本番の実社会でどれくらい外すか」のこと。"
+          },
+          {
+            tier: "t2",
+            q: "「重み（パラメータ）を更新するステップ幅の調整」「大きすぎると発散、小さすぎると局所解で停滞」",
+            a: "学習率（Learning Rate）",
+            tip: "山の頂上から降りる「歩幅（Rate）」。歩幅が大きすぎると谷を飛び越えて発散し、小さすぎるといつまでも降りられない。"
+          },
+          {
+            tier: "t2",
+            q: "「訓練データセット全体を1回（1周）学習し終える単位」「多すぎると過学習、少なすぎると学習不足」",
+            a: "エポック（Epoch）",
+            tip: "問題集を『1周解くこと＝1エポック』。同じ問題集を100周（100エポック）もやりすぎると答えを丸暗記（過学習）してしまう。"
+          },
+          {
+            tier: "t2",
+            q: "「ハイパーパラメータの調整」「過学習の監視（Early Stopping）」「モデル選定のための検証データ」",
+            a: "バリデーションデータセット（検証データ）",
+            tip: "模試（Validation）。「練習問題（訓練データ）」で解き方を覚え、「模試（検証データ）」で実力を測り調整し、「本番（テストデータ）」に挑む。"
+          },
+          {
+            tier: "t2",
+            q: "「ニューラルネットワークの学習過程において、一定の割合のノードを無効化することで過学習を抑制する手法」",
+            a: "ドロップアウト（Dropout）",
+            tip: "Drop out（脱落させる）。一部の脳細胞をあえて居眠り（無効化）させて学習させ、特定のニューロンに頼り切る過学習を防ぐ。"
+          },
+          {
+            tier: "t2",
+            q: "「一般的な基盤モデルを医療・金融・法律などの特定業界・特定領域の専門データや用語に適応させるプロセス」",
+            a: "ドメイン適応（Domain Adaptation）",
+            tip: "ドメイン＝業界・専門領域。一般的なAIに「医療」や「法律」の専門知識を教え込んで適応させること。"
+          },
+          {
+            tier: "t3",
+            q: "「MLモデルのCI/CD」「再現性のあるパイプライン」「自動再学習」「モデル監視の自動化」",
+            a: "MLOps の原則",
+            tip: "（Tier 3）ML（機械学習）＋ Ops（運用）。モデルの運用を自動化する開発手法。"
+          },
+          {
+            tier: "t3",
+            q: "「AWS上で機械学習（ML）システムを設計・運用する際のベストプラクティスを集約したガイドライン」",
+            a: "AWS Well-Architected Machine Learning Lens",
+            tip: "（Tier 3）AWS公式の教科書・設計ガイドライン。"
+          },
+          {
+            tier: "t3",
+            q: "「データをいくつかのグループ（クラスター）に自動的に分類する教師なし学習のアルゴリズム」",
+            a: "K平均法（k-means）",
+            tip: "（Tier 3）MLS試験のクラスタリング用語。ダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「データを条件分岐によって分類または回帰予測するアルゴリズム（木構造）」",
+            a: "決定木",
+            tip: "（Tier 3）古典的な機械学習アルゴリズム。ダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「試行錯誤しながら報酬を最大化する行動を学ぶ『強化学習』の代表的なアルゴリズム」",
+            a: "Q-Learning（Q学習）",
+            tip: "（Tier 3）強化学習の古典的アルゴリズム。AIFでは『強化学習＝報酬と試行錯誤』だけ知っていればOK。"
+          },
+          {
+            tier: "t3",
+            q: "「ディープラーニング（深層学習）モデルを構築するための代表的なオープンソースライブラリ・フレームワーク」",
+            a: "TensorFlow / PyTorch ライブラリ",
+            tip: "（Tier 3）Google製のTensorFlow、Meta製のPyTorch。エンジニアがコードを書く時の道具で、AIF試験では当て馬。"
+          }
+        ]
+      },
+      {
+        category: "11. NLPパイプライン・生成AI評価",
+        items: [
+          {
+            tier: "t1",
+            q: "「テキストをモデルが扱える最小単位（単語・形態素・サブワード）に分割する」",
+            a: "トークン化（Tokenization）",
+            tip: "【超重要】文章を包丁でチョキチョキ『分割』すること。「分割」という言葉を見たら1秒でトークン化を選ぶ！"
+          },
+          {
+            tier: "t1",
+            q: "「トークンや単語を意味を持つ多次元の数値配列に変換・配置する」「意味的な近さを計算可能にする」",
+            a: "ベクトル化 / エンベディング（埋め込み / Embedding）",
+            tip: "【超重要】分割した単語を「数値の座標」に直して空間に埋め込むこと。「数値化」「座標」「埋め込み」「意味の近さ」ならこれ！"
+          },
+          {
+            tier: "t2",
+            q: "「テキストの意味を高次元空間上の座標として表現した数値の配列」",
+            a: "ベクトル（Vector）",
+            tip: "数字の塊。[0.24, -0.89, 0.51, ...] みたいな多次元の数値データそのもの。"
+          },
+          {
+            tier: "t2",
+            q: "「モデルが出力した数値（トークンID）を人間が読める文字列に変換・復元する」",
+            a: "テキスト化（デコード）",
+            tip: "AIが計算した数字の列を、最後に人間が読める「文章（テキスト）」に戻して画面に出すこと。"
+          },
+          {
+            tier: "t2",
+            q: "「モデルに入力される文字や単語の処理単位」「課金やコンテキスト長（文脈窓）の基準」",
+            a: "トークン（Token）",
+            tip: "ゲームセンターのコイン（代用貨幣）。「AIが食べる言葉の粒」。料金は1000トークンいくらで計算される。"
+          },
+          {
+            tier: "t2",
+            q: "「AIモデルに与える指示文・コンテキスト・質問の入力文そのもの」",
+            a: "プロンプト（Prompt）",
+            tip: "人間がAIに入力するテキスト（指示文）。"
+          },
+          {
+            tier: "t1",
+            q: "「テキスト要約の評価」「人間が作った正解文の重要単語をどれだけ網羅できたか（再現率重視）」",
+            a: "ROUGE",
+            tip: "「要約はROUGE（口紅のルージュ）で覚える」。再現率（Recall）の『R』は ROUGE の『R』。"
+          },
+          {
+            tier: "t2",
+            q: "「現実世界の事実知識の正確性を測る指標」「Bedrock Model Evaluation（自動評価）の一般テキスト生成で使用」",
+            a: "RWKスコア（Real World Knowledge score）",
+            tip: "Real World Knowledge（現実世界の知識）。Bedrockの自動評価で『一般的な文章生成の正解率（事実を正しく知っているか）』を測る指標！"
+          },
+          {
+            tier: "t3",
+            q: "「機械翻訳の評価指標。人間が翻訳した正解テキストと、システムが翻訳したテキストがどれだけ一致しているかを測る」",
+            a: "BLEU",
+            tip: "（Tier 3）翻訳の評価指標（ブルー）。AIF試験ではダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「ラベルのない大量の文書群から、共通する話題・潜在的なテーマを自動分類・抽出する」",
+            a: "トピックモデリング",
+            tip: "（Tier 3）大量の文書から「これは経済の話」「これはスポーツの話」とトピックを自動抽出する技術。"
+          },
+          {
+            tier: "t3",
+            q: "「トピックモデリングの代表的な手法の一つ」",
+            a: "潜在的ディリクレ配分法（LDA）",
+            tip: "（Tier 3）超専門的なトピック抽出の手法。無視でOK。"
+          },
+          {
+            tier: "t3",
+            q: "「システム間連携で利用される統一された標準データ形式」「基盤となる標準設計モデル」",
+            a: "規範モデル（Canonical Model）",
+            tip: "（Tier 3）データの共通フォーマット。試験では当て馬。"
+          },
+          {
+            tier: "t3",
+            q: "「学習や推論パイプラインの実行過程で生成・保存される成果物（モデルの重み、設定ファイル、ログなど）」",
+            a: "アーティファクト（Artifacts）",
+            tip: "（Tier 3）モデル作成時にできるファイル一式のこと。ダミー選択肢。"
+          },
+          {
+            tier: "t3",
+            q: "「コードの一部、再利用可能な短いプログラムの断片」",
+            a: "ソフトウェアスニペット",
+            tip: "（Tier 3）スニペット＝切れ端。単なるプログラミング用語なのでダミー。"
+          }
+        ]
+      },
+      {
+        category: "12. 検索サービス・データ連携",
+        items: [
+          {
+            tier: "t1",
+            q: "「社内の非構造化データを自然言語理解や機械学習で意味検索（セマンティック検索・インテリジェント検索）する」",
+            a: "Amazon Kendra",
+            tip: "「賢者（けんじゃ）のケンドラ」。単なるキーワード一致ではなく、意味を理解して社内資料からドンピシャの答えを教えてくれる賢い検索エンジン。"
+          },
+          {
+            tier: "t2",
+            q: "「ペタバイト規模の検索・分析」「ベクトル検索（k-NN）」「Bedrock Knowledge Basesのベクトルストアとして連携」",
+            a: "Amazon OpenSearch Service",
+            tip: "大規模ログ分析やベクトルデータベースの基盤。Kendraのような「お任せインテリジェント検索」ではなく、開発者が使い倒す検索・分析エンジン。"
+          },
+          {
+            tier: "t3",
+            q: "「ウェブサイトやアプリ向けのシンプルな全文検索」「レガシーなマネージド検索」",
+            a: "Amazon CloudSearch",
+            tip: "（Tier 3）昔ながらの普通のキーワード検索。AI試験ではKendraのダミーとして登場するだけの外れ選択肢。"
+          },
+          {
+            tier: "t3",
+            q: "「OpenSearch Serviceの旧名称（現在はAmazon OpenSearch Serviceへ移行・後継）」",
+            a: "Amazon Elasticsearch Service",
+            tip: "（Tier 3）OpenSearchの昔の名前。ダミーとして出る。"
+          },
+          {
+            tier: "t3",
+            q: "「サーバーレスのデータ統合・ETL（抽出・変換・ロード）」「データカタログの自動作成」",
+            a: "AWS Glue",
+            tip: "（Tier 3）糊（Glue）のようにデータをくっつけたり加工（ETL）する基盤。AIFでは深追い不要。"
+          },
+          {
+            tier: "t2",
+            q: "「オブジェクトストレージ（ファイル置き場）」「非同期推論の入出力先や、学習用データセットの保存場所として使われる」",
+            a: "Amazon S3バケット",
+            tip: "ただの「巨大なファイル置き場」。AIサービスを使うときに「データはS3に置いてね」と連携先として必ず登場する基本サービス。"
+          }
+        ]
+      },
+      {
+        category: "13. コンピュータビジョン（画像解析）",
+        items: [
+          {
+            tier: "t3",
+            q: "「ピクセル単位でクラス分類」「個体の区別は不要（道路、背景、車などの領域分け）」",
+            a: "セマンティックセグメンテーション",
+            tip: "（Tier 3）MLSの遺物。AIFでは無視でOK。"
+          },
+          {
+            tier: "t3",
+            q: "「ピクセル単位の分類」＋「個々の物体を区別してカウント（車1、車2、車3）」",
+            a: "インスタンスセグメンテーション",
+            tip: "（Tier 3）MLSの遺物。AIFでは無視でOK。"
+          },
+          {
+            tier: "t3",
+            q: "「画像セグメンテーションに特化した深層学習アルゴリズム」",
+            a: "DeepLab V3",
+            tip: "（無視でOK）MLS試験の遺物。AIF試験では単なるハズレ選択肢。"
+          }
+        ]
+      },
+      {
+        category: "14. 完全なダミー・ML特化の専門用語（Tier 3）",
+        items: [
+          {
+            tier: "t3",
+            q: "「1〜2個の特定の特徴量が予測結果に与える影響（限界効果）を可視化」",
+            a: "部分依存プロット（PDPs）",
+            tip: "（無視でOK）専門的なグラフ。合否に関係ありません。"
+          },
+          {
+            tier: "t3",
+            q: "「特定の特徴量の値の変化が予測に与える影響を示す指標」",
+            a: "変数重要度 / 特徴量重要度計算",
+            tip: "（無視でOK）解釈性の細かい指標。捨ててOK。"
+          },
+          {
+            tier: "t3",
+            q: "「時系列データの予測に特化した統計モデルであり、過去のデータを基に未来の値を推定する手法」",
+            a: "ARIMA / ARIMAモデル",
+            tip: "（無視でOK）昔ながらの統計モデル。試験では覚えなくて大丈夫。"
+          },
+          {
+            tier: "t3",
+            q: "「PixelCNNを基にした音声波形を生成する機械学習モデル」",
+            a: "WaveNet",
+            tip: "（無視でOK）音声波形生成の専門用語。完全にノイズです。"
+          },
+          {
+            tier: "t3",
+            q: "「IPv4アドレスの利用パターンを学習するための教師なし学習アルゴリズム」",
+            a: "IP insights",
+            tip: "（無視でOK）IPアドレスの異常検知。覚える必要ゼロ。"
+          },
+          {
+            tier: "t3",
+            q: "「クラウドに大容量のビデオデータを常時送信せず、エッジ（現場カメラ等）側でローカル解析を行える」",
+            a: "AWS IoT Greengrass",
+            tip: "（無視でOK）IoTデバイス用のサービス。AIFではダミー。"
+          },
+          {
+            tier: "t3",
+            q: "「気象予測や流体解析など、膨大な計算を並列処理するスーパーコンピュータ級のシステム・用途」",
+            a: "ハイパフォーマンスコンピューティング（HPC）",
+            tip: "（無視でOK）一般的なITインフラ用語。AIF試験ではハズレ選択肢。"
+          },
+          {
+            tier: "t3",
+            q: "「手作業のプロセスをシステムやツールで自動化すること（一般的な用語）」",
+            a: "オートメーション",
+            tip: "（無視でOK）単なる一般用語のダミー。"
+          }
+        ]
+      }
+    ];
+
+    const contentDiv = document.getElementById("content");
+    let searchQuery = "";
+
+    function render() {
+      let html = "";
+      data.forEach((sec, sIdx) => {
+        html += `<div class="section-group" data-section="${sIdx}">`;
+        html += `<h2 class="section-title">${sec.category}</h2>`;
+        html += `<div class="item-list">`;
+        sec.items.forEach((item, iIdx) => {
+          let badgeText = item.tier === "t1" ? "Tier 1" : item.tier === "t2" ? "Tier 2" : "Tier 3";
+          html += `
+            <details class="item ${item.tier}" data-tier="${item.tier}" data-q="${item.q}" data-a="${item.a}">
+              <summary>
+                ${item.q}
+                <span class="tier-label">${badgeText}</span>
+              </summary>
+              <div class="answer-content">
+                <div class="ans-title">➔ ${item.a}</div>
+                <div class="tip-box">
+                  <span class="tip-tag">💡 覚えるコツ:</span>${item.tip}
+                </div>
+              </div>
+            </details>
+          `;
+        });
+        html += `</div></div>`;
+      });
+      contentDiv.innerHTML = html;
+      applyFilters();
+    }
+
+    function toggleAll(openState) {
+      document.querySelectorAll("details:not(.hidden)").forEach(d => {
+        d.open = openState;
+      });
+    }
+
+    function applyFilters() {
+      const activeTiers = Array.from(document.querySelectorAll(".tier-checkbox:checked")).map(cb => cb.value);
+
+      document.querySelectorAll(".item").forEach(item => {
+        const t = item.getAttribute("data-tier");
+        const q = item.getAttribute("data-q").toLowerCase();
+        const a = item.getAttribute("data-a").toLowerCase();
+        
+        const matchesTier = activeTiers.includes(t);
+        const matchesSearch = q.includes(searchQuery) || a.includes(searchQuery);
+        
+        if (matchesTier && matchesSearch) {
+          item.classList.remove("hidden");
+        } else {
+          item.classList.add("hidden");
+        }
+      });
+
+      document.querySelectorAll(".section-group").forEach(sec => {
+        const visibleItems = sec.querySelectorAll(".item:not(.hidden)");
+        if (visibleItems.length === 0) {
+          sec.classList.add("hidden");
+        } else {
+          sec.classList.remove("hidden");
+        }
+      });
+    }
+
+    document.querySelectorAll(".tier-checkbox").forEach(cb => {
+      cb.addEventListener("change", applyFilters);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", function(e) {
+      searchQuery = e.target.value.toLowerCase().trim();
+      applyFilters();
+    });
+
+    render();
+  </script>
+</body>
+</html>
